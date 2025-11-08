@@ -175,38 +175,76 @@ export class SinglyLinkedList {
  * 
  */
   toString() {
+    let str = "";
 
-    let str = ""
-
-    if(!this._size){
+    if (!this._size) {
       return null;
     }
 
     let current = this.head;
 
-    while(current.nextNode){
-      str+= "("+ current.value + ")"+(current.nextNode?" -> ":"")
+    while (current) {
+      str += "(" + current.value + ")" + (current.nextNode ? " -> " : "");
       current = current.nextNode;
     }
     return str;
   }
-  
-  // /**
-  //  *
-  //  * that inserts a new node with the provided value at the given index.
-  //  */
-  // insertAt(value, index) {
 
+  /**
+   *
+   * that inserts a new node with the provided value at the given index.
+   */
+  insertAt(value, index) {
+    //create new node
 
+    let newNode = new Node(value);
 
-  // }
-  // /**
-  //  *
-  //  * that removes the node at the given index.
-  //  */
-  // removeAt(index) {
+    if (!this._size) {
+      return null;
+    }
 
+    let current = this.head;
+    let count = 0;
 
+    while (count < index) {
+      current = current.nextNode;
+      count++;
+    }
 
-  // }
+    let temp = current.nextNode;
+    current.nextNode = newNode;
+    newNode.nextNode = temp;
+
+    console.log(this.toString());
+  }
+  /**
+   *
+   * that removes the node at the given index.
+   */
+  removeAt(index) {
+    //check if empty and if that index exist;
+
+    if (!this._size || index >= this._size) {
+      return null;
+    }
+
+    let current = this.head;
+    let count = 0;
+
+    if(index === 0){
+      this.head = this.head.nextNode;
+      this._size--;
+      return;
+    }
+
+    while (count < index-1 && current.nextNode!= null) {
+      current = current.nextNode;
+      count++;
+    }
+
+    current.nextNode = current.nextNode.nextNode;
+
+    this._size--;
+    console.log(this.toString());
+  }
 }

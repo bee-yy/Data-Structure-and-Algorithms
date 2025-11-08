@@ -31,3 +31,23 @@ console.log(linkedList.find(2), linkedList.find(7));
 
 //toString()
 // console.log(linkedList.toString());
+
+//insertAt(value, index)
+linkedList.insertAt("x", 2);
+
+//removeAt(index) 
+linkedList.removeAt(2);
+
+
+// example uses class syntax - adjust as necessary
+const list = new SinglyLinkedList();
+
+list.append("dog");
+list.append("cat");
+list.append("parrot");
+list.append("hamster");
+list.append("snake");
+list.append("turtle");
+
+
+console.log(list.toString());
